@@ -1,0 +1,14 @@
+# Downloaded corpus and trained models
+data/
+*.pt
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
