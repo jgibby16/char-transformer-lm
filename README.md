@@ -18,17 +18,27 @@ Each block applies masked self-attention, adds the result back to its input, the
 
 ## Results
 
-Trained on the first 90,000 characters of text8 for 10 epochs (Adam, learning rate 0.001, batch size 8) and evaluated on the next 10,000 characters, which the model never sees during training.
+Each run trains with Adam (learning rate 0.001, batch size 8) and is evaluated on the 10,000 characters that follow the training text, which the model never sees during training. A model that guesses uniformly scores 27.
+
+**One million training characters, 5 epochs** (`python train.py --train-chars 1000000 --epochs 5`):
 
 | Seed | Final training loss | Held-out perplexity |
 |---|---|---|
-| 0 | 1.833 | 8.93 |
-| 1 | 1.807 | 8.61 |
-| 2 | 1.793 | 9.01 |
+| 0 | 1.754 | 5.23 |
+| 1 | 1.740 | 5.08 |
+| 2 | 1.736 | 5.12 |
 
-A model that guesses uniformly scores 27. Perplexity is `exp` of the average negative log-probability per character, so 8.8 means the model is about as uncertain as a fair choice among nine characters.
+**Default: 90,000 training characters, 10 epochs** (`python train.py`):
 
-The training loss corresponds to a perplexity near 6.1, so the gap to the held-out number is mostly the small training set: 90,000 characters is a few dozen Wikipedia paragraphs. Training on more of text8 (`--train-chars`) should narrow it.
+| Seed | Final training loss | Held-out perplexity |
+|---|---|---|
+| 0 | 1.831 | 8.96 |
+| 1 | 1.809 | 8.70 |
+| 2 | 1.793 | 8.94 |
+
+Perplexity is `exp` of the average negative log-probability per character, so 5.1 means the model is about as uncertain as a fair choice among five characters.
+
+The same 38,811-parameter model goes from about 8.9 to about 5.1 with eleven times more training text. On the small set the training loss corresponds to a perplexity near 6.1 while held-out perplexity is near 8.9, so the model was fitting its few dozen paragraphs more than the language. Numbers can differ in the second decimal place between machines.
 
 ## Run it
 
@@ -38,7 +48,7 @@ python train.py                 # downloads text8 (31 MB) on first run
 python evaluate.py --checkpoint checkpoint.pt
 ```
 
-Training takes under a minute on a laptop CPU. Useful options:
+The default run takes under a minute on a laptop CPU, and the one-million-character run a few minutes. Useful options:
 
 ```bash
 python train.py --seed 1
